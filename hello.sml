@@ -1,4 +1,1 @@
-fun main() = print "hello, world!\n\n"
-
-
-val _ = main()
+fun hello name = print ("hello, " ^ name ^ "!\n\n")

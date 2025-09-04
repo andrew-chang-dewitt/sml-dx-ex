@@ -1,9 +1,10 @@
-MLTON := mlton
+MLTON       := mlton
+MLTON_FLAGS :=
 
 all: run
 
 run: hello
 	./hello
 
-hello: hello.sml 
+hello: hello.mlb 
 	$(MLTON) $<
