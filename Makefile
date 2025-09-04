@@ -1,10 +1,24 @@
 MLTON       := mlton
 MLTON_FLAGS :=
 
-all: run
+EXE         := ./hello
+MLB         := $(EXE).mlb
+DEP         := $(MLB).d
 
-run: hello
-	./hello
+all: hello
 
-hello: hello.mlb 
+%.mlb.d: %.mlb
+	$(SHELL) -ec '$(MLTON) $(MLTON_FLAGS) -stop f $< \
+		| sed -e "1i$(<:.mlb=) $@:\\\\" -e "s|.*|  & \\\\|" -e "\$$s| \\\\||" > $@; \
+		[ -s $@ ]'
+
+ifneq ($(findstring hello,$(MAKECMDGOALS)),)
+  include $(DEP)
+endif
+
+hello: $(MLB)
 	$(MLTON) $<
+
+clean:
+	$(RM) $(EXE)
+	$(RM) $(DEP)
