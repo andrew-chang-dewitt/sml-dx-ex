@@ -1,4 +1,4 @@
 .*.swp
 .*.swo
 *.mlb.d
-hello
+target/
