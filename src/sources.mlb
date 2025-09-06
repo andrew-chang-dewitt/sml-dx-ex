@@ -2,4 +2,3 @@ $(SML_LIB)/basis/basis.mlb
 
 hello.sml
 name.sml
-call-hello.sml

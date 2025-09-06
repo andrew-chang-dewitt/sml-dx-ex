@@ -1,3 +1,7 @@
 $(SML_LIB)/basis/basis.mlb
+$(SMLUNIT_LIB)/src/sources.mlb
+$(SML_DX)/sources.mlb
 
-hello.sml
+test_hello.sml
+test_main.sml
+call_main.sml

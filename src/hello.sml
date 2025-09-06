@@ -1,1 +1,1 @@
-fun hello name = print ("hello, " ^ name ^ "!\n\n")
+fun hello name = "hello, " ^ name ^ "!"
